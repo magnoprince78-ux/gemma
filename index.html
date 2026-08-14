@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Benta sa Tindahan</title>
+
+<style>
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial;
+    margin: 0;
+    padding: 15px;
+}
+
+.kahon {
+    max-width: 450px;
+    margin: auto;
+    background: #222;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    box-sizing: border-box;
+    background: #111;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#resulta {
+    background: #333;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.berde {
+    color: #66ff66;
+}
+
+.asul {
+    color: #66ccff;
+}
+
+.pula {
+    color: #ff5555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="kahon">
+
+<h1>🛒 TINDAHAN</h1>
+
+<p style="text-align:center;">
+Sistema ng Benta
+</p>
+
+<label>Produkto</label>
+
+<select id="produkto">
+
+<option value="20">Coke - ₱20</option>
+
+<option value="15">Tubig - ₱15</option>
+
+<option value="10">Chips - ₱10</option>
+
+<option value="8">Candy - ₱8</option>
+
+<option value="12">Biskwit - ₱12</option>
+
+<option value="25">Kape - ₱25</option>
+
+</select>
+
+
+<label>Dami</label>
+
+<input
+id="dami"
+type="number"
+value="1"
+min="1"
+>
+
+
+<button onclick="kalkulahin()">
+KALKULAHIN ANG PRESYO
+</button>
+
+
+<div id="resulta">
+
+Wala pang kinakalkula.
+
+</div>
+
+
+<label>Pera ng Mamimili</label>
+
+<input
+id="pera"
+type="number"
+placeholder="Halimbawa: 100"
+>
+
+
+<button onclick="sukli()">
+KUNIN ANG SUKLI
+</button>
+
+
+</div>
+
+
+<script>
+
+function kalkulahin() {
+
+    var presyo =
+        Number(
+            document.getElementById("produkto").value
+        );
+
+    var dami =
+        Number(
+            document.getElementById("dami").value
+        );
+
+    if (dami < 1) {
+
+        document.getElementById("resulta").innerHTML =
+        "<span class='pula'>Maglagay ng tamang dami.</span>";
+
+        return;
+    }
+
+    var total = presyo * dami;
+
+    document.getElementById("resulta").innerHTML =
+        "<b>Presyo bawat isa:</b> ₱" +
+        presyo.toFixed(2) +
+
+        "<br>" +
+
+        "<b>Dami:</b> " +
+        dami +
+
+        "<br><br>" +
+
+        "<b>KABUUANG PRESYO:</b><br>" +
+
+        "<span class='berde' style='font-size:25px'>" +
+        "₱" + total.toFixed(2) +
+        "</span>";
+
+}
+
+
+function sukli() {
+
+    var presyo =
+        Number(
+            document.getElementById("produkto").value
+        );
+
+    var dami =
+        Number(
+            document.getElementById("dami").value
+        );
+
+    var pera =
+        Number(
+            document.getElementById("pera").value
+        );
+
+    var total = presyo * dami;
+
+
+    if (pera <= 0) {
+
+        document.getElementById("resulta").innerHTML =
+        "<span class='pula'>" +
+        "Maglagay muna ng perang ibinigay." +
+        "</span>";
+
+        return;
+    }
+
+
+    if (pera < total) {
+
+        var kulang = total - pera;
+
+        document.getElementById("resulta").innerHTML =
+        "<span class='pula'>" +
+
+        "❌ KULANG ANG PERA<br><br>" +
+
+        "Kulang: ₱" +
+        kulang.toFixed(2) +
+
+        "</span>";
+
+        return;
+    }
+
+
+    var sukli = pera - total;
+
+
+    document.getElementById("resulta").innerHTML =
+
+        "<span class='berde'>" +
+
+        "✅ BENTA MATAGUMPAY!" +
+
+        "</span>" +
+
+        "<br><br>" +
+
+        "Kabuuang presyo: ₱" +
+        total.toFixed(2) +
+
+        "<br>" +
+
+        "Pera ng mamimili: ₱" +
+        pera.toFixed(2) +
+
+        "<br><br>" +
+
+        "<span class='asul' style='font-size:25px'>" +
+
+        "SUKLI: ₱" +
+        sukli.toFixed(2) +
+
+        "</span>";
+
+}
+
+</script>
+
+</body>
+</html>
